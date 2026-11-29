@@ -1,0 +1,14 @@
+# Optional PostgreSQL for CivicConnect (see README → "Using PostgreSQL").
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: civic
+      POSTGRES_PASSWORD: civic
+      POSTGRES_DB: civicconnect
+    ports:
+      - "5432:5432"
+    volumes:
+      - civic-data:/var/lib/postgresql/data
+volumes:
+  civic-data:
