@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
+    "postinstall": "prisma generate",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "setup": "prisma migrate deploy && prisma generate && tsx prisma/seed.ts",
@@ -14,6 +15,11 @@
     "db:reset": "prisma migrate reset --force",
     "db:studio": "prisma studio",
     "test": "tsx --test tests/*.test.ts"
+  },
+  "allowScripts": {
+    "@prisma/client": true,
+    "@prisma/engines": true,
+    "prisma": true
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
